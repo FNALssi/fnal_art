@@ -21,9 +21,16 @@ class Triton(CMakePackage):
     version("25.09", sha256="303740b02b5b73b07a0641845891a2f24d16856fc7335650c5777a6a7713f5b0")
     version("23.09", sha256="33ece9b6a0ee3c6b198afde5e955ec53bb5c2c30eafbb80f9bd940619f14307b")
 
-    variant("cuda", default=False)
+    variant("cuda", default=False,
+            description="Built with cuda options enabled"
+            )
 
     generator("make")
+
+    variant("thirdparty",
+            default=False,
+            description="Built with third party static libraries"
+            )
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
@@ -31,13 +38,13 @@ class Triton(CMakePackage):
     depends_on("patchelf", type=("build"))
 
     depends_on("curl", type=("build","run"))
-#    depends_on("abseil-cpp", type=("build","run"))
-#    depends_on("protobuf", type=("build", "run"))
+    depends_on("abseil-cpp", type=("build","run"), when="~thirdparty")
+    depends_on("protobuf", type=("build", "run"), when="~thirdparty")
     depends_on("cuda", type=("build", "run"), when="+cuda")
-#    depends_on("googletest", type=("build", "run"))
+    depends_on("googletest", type=("build", "run"), when="~thirdparty")
     depends_on("rapidjson", type=("build", "run"))
-#    depends_on("grpc", type=("build", "run"))
-#    depends_on("re2", type=("build", "run"))
+    depends_on("grpc", type=("build", "run"), when="~thirdparty")
+    depends_on("re2", type=("build", "run"))
     depends_on("c-ares", type=("build", "run"))
     depends_on("openssl", type=("build", "run"))
 
@@ -49,23 +56,25 @@ class Triton(CMakePackage):
     depends_on("py-geventhttpclient", type=("build","run"))
     depends_on("py-python-rapidjson", type=("build","run"))
 
-#    def patch(self):
-#        # clean out all the third-party stuff...
-#        filter_file( r'^ *-D[^C].*:PATH.*', '', 'CMakeLists.txt')
-#        filter_file( r'^ *-DC[^M].*:PATH.*', '', 'CMakeLists.txt')
-#        filter_file( r'FetchContent_MakeAvailable\(repo-third-party\)', '', 'CMakeLists.txt')
-#
-#        filter_file( r'DEPENDS \${_.._client_depends}', '', 'CMakeLists.txt')
-#        filter_file( r'FetchContent_MakeAvailable\(googletest\)', 'find_package(googletest)', 'src/c++/CMakeLists.txt')
-#
-#    @run_after("install")
-#    def rpath_fixup(self):
-#        # for some reason one of the libraries isn't being rpathed right
-#        rp = [ self.spec["abseil-cpp"].prefix.lib64, self.spec["re2"].prefix.lib64]
-#        print("rpath is ", rp)
-#        patchelf = which("patchelf")
-#        with working_dir(self.prefix.lib64):
-#            patchelf("--add-rpath", ":".join(rp), "libgrpcclient.so")
+    def patch(self):
+        with when("~thirdparty"):
+            # clean out all the third-party stuff...
+            filter_file( r'^ *-D[^C].*:PATH.*', '', 'CMakeLists.txt')
+            filter_file( r'^ *-DC[^M].*:PATH.*', '', 'CMakeLists.txt')
+            filter_file( r'FetchContent_MakeAvailable\(repo-third-party\)', '', 'CMakeLists.txt')
+
+            filter_file( r'DEPENDS \${_.._client_depends}', '', 'CMakeLists.txt')
+            filter_file( r'FetchContent_MakeAvailable\(googletest\)', 'find_package(googletest)', 'src/c++/CMakeLists.txt')
+
+    @run_after("install")
+    def rpath_fixup(self):
+        with when("~thirdparty"):
+            # for some reason one of the libraries isn't being rpathed right
+            rp = [ self.spec["abseil-cpp"].prefix.lib64, self.spec["re2"].prefix.lib64]
+            print("rpath is ", rp)
+            patchelf = which("patchelf")
+            with working_dir(self.prefix.lib64):
+                patchelf("--add-rpath", ":".join(rp), "libgrpcclient.so")
         
     def build(self, pkg, spec):
         # this package writes a cmake_isntall.cmake that tries to put
@@ -81,11 +90,12 @@ class Triton(CMakePackage):
                 make("cc-clients")
             except:
                 pass
-#            filter_file(
-#                r'".*library/\.\./\.\./third-party.*"',
-#                '',
-#                'cc-clients/library/cmake_install.cmake'
-#            )
+            with when("~thirdparty"):
+                filter_file(
+                    r'".*library/\.\./\.\./third-party.*"',
+                    '',
+                    'cc-clients/library/cmake_install.cmake'
+                )
             make("all")
 
     def install(self, pkg, spec):
