@@ -28,7 +28,7 @@ class Triton(CMakePackage):
     generator("make")
 
     variant("thirdparty",
-            default=False,
+            default=True,
             description="Built with third party static libraries"
             )
 
