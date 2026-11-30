@@ -126,9 +126,9 @@ class Triton(CMakePackage):
         ]
 
         if "~thirdparty" in self.spec:
-            args.append("-DTRITON_USE_THIRD_PARTY=OFF")
+            args.append("-DTRITON_USE_THIRD_PARTY:BOOL=OFF")
         else:
-            args.append("-DTRITON_USE_THIRD_PARTY=OFF")
+            args.append("-DTRITON_USE_THIRD_PARTY:BOOL=ON")
 
         if "+cuda" in self.spec:
             args.append("-DTRITON_ENABLE_GPU:BOOL=ON")
