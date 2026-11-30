@@ -122,9 +122,13 @@ class Triton(CMakePackage):
             "-DThreads_FOUND=ON",
             "-DCMAKE_THREAD_LIBS_INIT=-lpthread",
             "-DCMAKE_USE_PTHREADS_INIT=ON",
-            "-DTRITON_USE_THIRD_PARTY=OFF",
             "-DCMAKE_INSTALL_LOCAL_ONLY=ON",
         ]
+
+        if "~thirdparty" in self.spec:
+            args.append("-DTRITON_USE_THIRD_PARTY=OFF")
+        else:
+            args.append("-DTRITON_USE_THIRD_PARTY=OFF")
 
         if "+cuda" in self.spec:
             args.append("-DTRITON_ENABLE_GPU:BOOL=ON")
