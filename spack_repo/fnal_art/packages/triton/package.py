@@ -86,12 +86,11 @@ class Triton(CMakePackage):
             make = which("ninja")
 
         with working_dir(self.build_directory):
-            try:
-                make("cc-clients")
-            except:
-                pass
-
             if "~thirdparty" in spec:
+                try:
+                    make("cc-clients")
+                except:
+                    pass
                 filter_file(
                     r'".*library/\.\./\.\./third-party.*"',
                     '',
