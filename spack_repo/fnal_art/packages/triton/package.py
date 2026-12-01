@@ -57,7 +57,7 @@ class Triton(CMakePackage):
     depends_on("py-python-rapidjson", type=("build","run"))
 
     def patch(self):
-        with when("~thirdparty"):
+        if "~thirdparty" in self.spec:
             # clean out all the third-party stuff...
             filter_file( r'^ *-D[^C].*:PATH.*', '', 'CMakeLists.txt')
             filter_file( r'^ *-DC[^M].*:PATH.*', '', 'CMakeLists.txt')
@@ -68,7 +68,7 @@ class Triton(CMakePackage):
 
     @run_after("install")
     def rpath_fixup(self):
-        with when("~thirdparty"):
+        if "~thirdparty" in self.spec:
             # for some reason one of the libraries isn't being rpathed right
             rp = [ self.spec["abseil-cpp"].prefix.lib64, self.spec["re2"].prefix.lib64]
             print("rpath is ", rp)
@@ -90,11 +90,12 @@ class Triton(CMakePackage):
                 make("cc-clients")
             except:
                 pass
-            with when("~thirdparty"):
+
+            if "~thirdparty" in spec:
                 filter_file(
                     r'".*library/\.\./\.\./third-party.*"',
                     '',
-                    'cc-clients/library/cmake_install.cmake'
+                    'f{self.build_directory}/cc-clients/library/cmake_install.cmake'
                 )
             make("all")
 
@@ -114,15 +115,15 @@ class Triton(CMakePackage):
             "-DTRITON_COMMON_REPO_TAG=r{0}".format(self.spec.version),
             "-DTRITON_THIRD_PARTY_REPO_TAG=r{0}".format(self.spec.version),
             "-DTRITON_CORE_REPO_TAG=r{0}".format(self.spec.version),
-            "-DTRITON_ENABLE_CC_HTTP=ON",
-            "-DTRITON_ENABLE_CC_GRPC=ON",
+            "-DTRITON_ENABLE_CC_HTTP:BOOL=ON",
+            "-DTRITON_ENABLE_CC_GRPC:BOOL=ON",
             "-DTRITON_ENABLE_JAVA_HTTP=OFF",
-            "-DTRITON_ENABLE_PYTHON_HTTP=ON",
-            "-DTRITON_ENABLE_PYTHON_GRPC=ON",
+            "-DTRITON_ENABLE_PYTHON_HTTP:BOOL=ON",
+            "-DTRITON_ENABLE_PYTHON_GRPC:BOOL==ON",
             "-DThreads_FOUND=ON",
             "-DCMAKE_THREAD_LIBS_INIT=-lpthread",
-            "-DCMAKE_USE_PTHREADS_INIT=ON",
-            "-DCMAKE_INSTALL_LOCAL_ONLY=ON",
+            "-DCMAKE_USE_PTHREADS_INIT:BOOL=ON",
+            "-DCMAKE_INSTALL_LOCAL_ONLY:BOOL=ON",
         ]
 
         if "~thirdparty" in self.spec:
