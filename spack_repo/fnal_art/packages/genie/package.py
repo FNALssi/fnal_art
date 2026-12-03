@@ -6,11 +6,8 @@
 import inspect
 import os
 
-from spack.llnl.util import filesystem
-
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
 from spack.package import *
-
 
 class Genie(AutotoolsPackage):
     """GENIE is an international collaboration of scientists that plays the
@@ -26,9 +23,13 @@ class Genie(AutotoolsPackage):
             version.underscored
         )
 
+    version("3.08.00", sha256="9f3a4e5692f564b56396e401001848042b6552a270c9454cf42441244628d01e")
     version("3.06.02", sha256="5770346d888bbac7a80872e7aa01953437ab867e335e39cc7412c9b83a0b4e2a")
+    version("3.06.00", sha256="4c82c555b8dfcaba1cc8fd41e06e194897c30607aa17e277eb7c862fb88b825d")
     version("3.04.02", sha256="c5935aea86d2ba9897ab55bb581622c561575957d19e572691d3bc0833ed9512")
     version("3.04.00", sha256="72cf8a119cc59d03763b11afad1a82c0974a06677bf1c154b7c2a90d9f1529c1")
+    version("3.02.02", sha256="46b160de7c3d9d14242489c4d8d875193288d25a52e7f8bfb9d14bbcb6076eb5")
+    version("3.02.00", sha256="09a85113e3a63a09bfcbaf03af2d73c1f645d31a3b3bc404c5cc509193dcad17")
     version("3.00.06", sha256="ab56ea85d0c1d09029254365bfe75a1427effa717389753b9e0c1b6c2eaa5eaf")
     version("3.00.04", sha256="53f034618fef9f7f0e17d1c4ed72743e4bba590e824b795177a1a8a8486c861e")
     version("3.00.02", sha256="34d6c37017b2387c781aea7bc727a0aac0ef45d6b3f3982cc6f3fc82493f65c3")
@@ -76,7 +77,7 @@ class Genie(AutotoolsPackage):
         description="Use the specified C++ standard when building.",
     )
 
-    variant("lhapdf", default=True) 
+    variant("lhapdf", default=True, description="build with lhapdf")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
@@ -85,11 +86,13 @@ class Genie(AutotoolsPackage):
     depends_on("lhapdf" , when="+lhapdf")
 
     # Issues caused by default root cxxstd being 11
-    depends_on("root cxxstd=14", when="cxxstd=14")
-    depends_on("root cxxstd=17", when="cxxstd=17")
-    depends_on("root cxxstd=17", when="cxxstd=default")
-    depends_on("root cxxstd=20", when="cxxstd=20")
     depends_on("tpythia6")
+    depends_on("root @6.24.08:6.30.06 +pythia6 cxxstd=14", when="cxxstd=14")
+    depends_on("root @6.24.08:6.30.06 +pythia6 cxxstd=17", when="cxxstd=17")
+    depends_on("root @6.24.08:6.30.06 +pythia6 cxxstd=17", when="cxxstd=default")
+    depends_on("root @6.24.08:6.30.06 +pythia6 cxxstd=20", when="cxxstd=20")
+
+    depends_on("root")
     depends_on("pythia6+root")
     depends_on("libxml2")
     depends_on("log4cpp")
@@ -197,17 +200,17 @@ class Genie(AutotoolsPackage):
     @run_after("install")
     def install_required_src(self):
         # Install things from the source tree that are required.
-        filesystem.install_tree(
+        install_tree(
             os.path.join(self.stage.source_path, "src", "scripts"),
             os.path.join(self.prefix, "src", "scripts"),
         )
         src_make_dir = os.path.join(self.prefix, "src", "make", "")
         config_dir = os.path.join(self.prefix, "config", "")
         data_dir = os.path.join(self.prefix, "data", "")
-        # filesystem.mkdirp(src_make_dir)
-        filesystem.install_tree(os.path.join(self.stage.source_path, "src", "make"), src_make_dir)
-        filesystem.install_tree(os.path.join(self.stage.source_path, "config"), config_dir)
-        filesystem.install_tree(os.path.join(self.stage.source_path, "data"), data_dir)
+        # mkdirp(src_make_dir)
+        install_tree(os.path.join(self.stage.source_path, "src", "make"), src_make_dir)
+        install_tree(os.path.join(self.stage.source_path, "config"), config_dir)
+        install_tree(os.path.join(self.stage.source_path, "data"), data_dir)
 
     def setup_build_environment(self, spack_env):
         spack_env.set("ROOT_INCLUDE_PATH", os.path.join(self.stage.source_path, "src"))

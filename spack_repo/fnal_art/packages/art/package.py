@@ -21,6 +21,7 @@ class Art(CMakePackage, FnalGithubPackage):
 
     version_patterns = ["v3_04_00"]
 
+    version("3.15.01", sha256="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
     version("3.15.00", sha256="3faa8c90d85b5ac100c56584f2bf05a664ed6d5243e53df1fe9e4372d4136eed")
     version("3.14.04", sha256="2b930299e1f3fe52544fe0a8f7beaba614c1aea56efe832fffb7117f497e110c")
     version("3.14.03", sha256="c16b8b69a540fe00090e56ff6911c356615dd2c82179d57373024bcb01984434")
@@ -30,6 +31,7 @@ class Art(CMakePackage, FnalGithubPackage):
     version("3.13.02", sha256="c0a39ef326daee1e77cfb73d56ea08533be0e8d281e9e937814e258622758158")
     version("3.13.01", sha256="bb81d781f2e6e6bd223c9008c8b36b9dc6ed0138e173325f2ef218c798017258")
     version("3.12.00", sha256="d47c6fb30f5b5c93fe8ceea495e245c294bbc8166fcaccbd314d535fe12eb059")
+    version("3.11.01", sha256="6f132133f7c81c424191605b2517afd26f99bfe6b4243da843819add4ac2bf5e")
     version("3.11.00", sha256="4c3076577de227c705f2ba057abcc3923f37c9b4d5a2165fbc0536598e0f671a")
     version("3.10.00", sha256="128fccc84c7a953ed0a0a28c6cdee86299851dbe402f78e7f1230501cc23e1e4")
     version("3.09.04", sha256="01a3f88f0c4b179dcfe8492ea356832df23bf974d35faa1c1d6f220789768e4f")

@@ -6,14 +6,9 @@
 
 import glob
 import os
-import sys
 
 from spack_repo.builtin.build_systems.makefile import MakefilePackage
 from spack.package import *
-
-libdir = "%s/var/spack/repos/fnal_art/lib" % os.environ["SPACK_ROOT"]
-if libdir not in sys.path:
-    sys.path.append(libdir)
 
 
 def patcher(x):
@@ -43,6 +38,11 @@ class Cry(MakefilePackage):
         description="Use the specified C++ standard when building.",
     )
 
+    patch('cry_v1.7.patch')
+
+    def patch(self):
+        filter_file('C test', 'C test LD_LIBRARY_PATH=../lib', 'Makefile')
+
     @run_before("build")
     def filter_makefile(self):
         makefile = FileFilter("Makefile.common")
@@ -54,6 +54,7 @@ class Cry(MakefilePackage):
         with open("Makefile.local", "w") as f:
             f.write("CXXFLAGS += -O3 -g -DNDEBUG -fno-omit-frame-pointer -fPIC \\\n")
             f.write("            {0}\n".format(cxxstdflag))
+        mkdirp("lib")
 
     def install(self, spec, prefix):
         with working_dir(self.build_directory):

@@ -5,7 +5,10 @@
 
 import os
 
-import spack.llnl.util.tty as tty
+try:
+    import spack.llnl.util.tty as tty
+except ImportError:
+    import spack.util.tty as tty
 
 from spack_repo.builtin.build_systems.makefile import MakefilePackage
 from spack.package import *
@@ -19,6 +22,7 @@ class Ifdhc(MakefilePackage):
     url = "https://github.com/fnal-fife/ifdhc/archive/refs/tags/v2_6_14.tar.gz"
     list_url = "https://github.com/fnal-fife/ifdhc/tags"
 
+    version("2.8.1", sha256="caf5c88cd6eed51eb425b01140bf6a36fe5f3fad98b9bd12ff5b0896f803c847")
     version("2.8.0", sha256="189404744961ca049366369b71b783e57540cd4f6a45b86f0aed5f14c198d590")
     version("2.7.4", sha256="940dc661cfb5a1bf9bf7353b03b0fd732289a951ef99992327f29ce94f1cac9f")
     version("2.7.3", sha256="8a8caa1d14a0d39c8ccb96460b84cca51540f209535c62cd680243dc08d1db5f")
@@ -39,7 +43,7 @@ class Ifdhc(MakefilePackage):
 
     depends_on("python")
     depends_on("swig", type="build", when="@:2.5.0")
-    depends_on("zlib")
+    depends_on("zlib-api")
     depends_on("uuid")
     depends_on("ifdhc-config")
 
@@ -119,8 +123,9 @@ class Ifdhc(MakefilePackage):
         run_env.prepend_path("PATH", self.spec.prefix.bin)
         run_env.prepend_path("PYTHONPATH", self.spec.prefix.lib.python)
         run_env.set("IFDHC_DIR", self.spec.prefix)
-        # put ifdhc_config bin path ahead of us that we saved in os.environ...
-        run_env.prepend_path("PATH", os.environ.get("IFDHC_CONFIG_BIN",""))
+        # move ifdhc_config bin path ahead of ours
+        run_env.remove_path("PATH", self.spec["ifdhc-config"].prefix.bin)
+        run_env.prepend_path("PATH", self.spec["ifdhc-config"].prefix.bin)
 
     def setup_dependent_build_environment(self, spack_env, dspec):
         spack_env.prepend_path("PATH", self.spec.prefix.bin)

@@ -25,6 +25,7 @@ class PyFhiclPy(CMakePackage, FnalGithubPackage):
     cxxstd_variant("17", "20", "23", default="20", sticky=True)
 
     extends("python")
+    depends_on("c", type="build")
     depends_on("cxx", type="build")
     depends_on("cetmodules@3.19.02:", type="build")
     depends_on("cmake@3.21:", type="build")
@@ -34,3 +35,6 @@ class PyFhiclPy(CMakePackage, FnalGithubPackage):
     @cmake_preset
     def cmake_args(self):
         return [self.define_from_variant("CMAKE_CXX_STANDARD", "cxxstd")]
+
+    def setup_run_environment(self, env):
+        env.prepend_path("PYTHONPATH", self.prefix.lib)
