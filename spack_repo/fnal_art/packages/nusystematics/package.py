@@ -20,6 +20,7 @@ class Nusystematics(CMakePackage):
     license("UNKNOWN")
 
     version("02.00.05", sha256="89cad28d6f01b248e2a9b255d4b6256de5b8cf31937c3a105a311589784c58aa")
+    version("1.08.01", sha256="17c2a427c80f3881d8fe7953ed2a1af2c2de15940a1b5184e25382917ff9dedd")
     version("1.08.00", sha256="4b3742c54b81229b16721487012547c2c11e6c4dba20c265d30aa9674776af89")
     version("1.07.02", sha256="0da35504f463adf71ae5bbb8a8d8f62e59f8dea12117e2da29c1784fb1a21158")
     version("1.06.02", sha256="13b306cef60fad91ca35bde40fdefbcb55411804864caa1b9812ec1cdffb50cc")
