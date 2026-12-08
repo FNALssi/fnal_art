@@ -7,26 +7,24 @@ from spack_repo.fnal_art.packages.fnal_github_package.package import *
 from spack.package import *
 
 
-class Tpythia6(CMakePackage, FnalGithubPackage):
-    """TPythia6 library extracted from ROOT 6.28.X"""
+class RootEgpythia6(CMakePackage, FnalGithubPackage):
+    """EGPythia6 library extracted from ROOT 6.28.X"""
 
-    homepage = "https://github.com/ShipSoft/TPythia6"
-    url = "https://github.com/ShipSoft/TPythia6"
+    homepage = "https://github.com/luketpickering/ROOTEGPythia6"
+    url = "https://github.com/luketpickering/ROOTEGPythia6"
 
     maintainers("gartung")
 
     license("LGPL2_1", checked_by="gartung")
 
-    version("main", branch="main", git="https://github.com/ShipSoft/TPythia6.git")
+    version("main", branch="main", git="https://github.com/luketpickering/ROOTEGPythia6.git")
 
     cxxstd_variant("17", "20", default="17")
 
-    patch("targets.patch")
     depends_on("c", type="build")
     depends_on("cxx", type="build")
     depends_on("nufinder", type="build")
     depends_on("root")
-    depends_on("pythia6")
 
     def cmake_args(self):
         args = [

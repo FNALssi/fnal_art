@@ -92,7 +92,9 @@ class Genie(AutotoolsPackage):
     depends_on("root @6.24.08:6.30.06 +pythia6 cxxstd=20", when="cxxstd=20")
 
     depends_on("root")
-    depends_on("pythia6+root")
+    depends_on("root-egpythia6", when="@:3.06^root@6.32:")
+    depends_on("pythia6+root", when="@:3.06^root@:6.30")
+    depends_on("pythia8+root", when="@3.08:")
     depends_on("libxml2")
     depends_on("log4cpp")
     depends_on("gsl")
@@ -122,7 +124,7 @@ class Genie(AutotoolsPackage):
             "--with-libxml2-inc={0}/libxml2".format(self.spec["libxml2"].prefix.include),
             "--with-libxml2-lib={0}".format(self.spec["libxml2"].prefix.lib),
             "--with-log4cpp-inc={0}".format(self.spec["log4cpp"].prefix.include),
-            "--with-log4cpp-lib={0}".format(self.spec["log4cpp"].prefix),
+            "--with-log4cpp-lib={0}".format(self.spec["log4cpp"].prefix.lib),
             "--with-optimiz-level=O3",
         ]
         if self.spec.satisfies("^lhapdf@6:"):
@@ -224,6 +226,8 @@ class Genie(AutotoolsPackage):
             cxxstd = self.spec.variants["cxxstd"].value
             if cxxstd != "default":
                 flags.append(getattr(self.compiler, f"cxx{cxxstd}_flag"))
+            if cxxstd == "20":
+                flags.append("-Wno-error")
         return (flags, None, None)
 
     def setup_run_environment(self, run_env):
