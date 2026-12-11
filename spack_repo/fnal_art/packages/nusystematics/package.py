@@ -25,6 +25,7 @@ class Nusystematics(CMakePackage):
     version("1.07.02", sha256="0da35504f463adf71ae5bbb8a8d8f62e59f8dea12117e2da29c1784fb1a21158")
     version("1.06.02", sha256="13b306cef60fad91ca35bde40fdefbcb55411804864caa1b9812ec1cdffb50cc")
     version("1.05.14", sha256="775ee40a132f1f00bb3900f71b7ffcb1b7366e98de20e9561d28307debd2e7af")
+    version("1.05.10sbn04", sha256="150a3a0b240199e0707af91df063b68ba9e4ca336c836023e3b3f9eb59852d79")
     version("1.05.07", sha256="8d273475c43cd42cb62f5a66f6fd6bcd90c6ad3cb9b8592c0ca24982356a2db5")
 
     depends_on("c", type="build")

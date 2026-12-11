@@ -35,6 +35,9 @@ class Genie(AutotoolsPackage):
     version("3.00.02", sha256="34d6c37017b2387c781aea7bc727a0aac0ef45d6b3f3982cc6f3fc82493f65c3")
     version("3.0.0b4", sha256="41100dd5141a7e2c934faaaf22f244deda08ab7f03745976dfed0f31e751e24e")
     version("3.00.00", sha256="3953c7d9f1f832dd32dfbc0b9260be59431206c204aec6ab0aa68c01176f2ae6")
+    version("3.06.02.sbn4",
+            url="https://github.com/SBNSoftware/Generator/archive/refs/tags/v3_06_02_sbn4.tar.gz",
+            sha256="eb1c261d2d9e74499a16616891f30e8484eb2f1eb689a1d9925b0ccaa35c4543")
 
     parallel = False
 
@@ -66,6 +69,14 @@ class Genie(AutotoolsPackage):
         sha256="d0d0ebcbb47936bd1b5f3efa07782589208e830ed019922a3daee267d781fa6a",
         placement="Reweight",
         when="@3.06:",
+    )
+
+    resource(
+        name="reweight",
+        url="https://github.com/SBNSoftware/Reweight/archive/refs/tags/v3_06_02_sbn4.tar.gz",
+        sha256="76a8a59f32628d61085142a960d473717ecc70a545d296f8a8d71a0a12c9248c5",
+        placement="Reweight",
+        when="@3.06.02.sbn4",
     )
 
 
