@@ -21,6 +21,7 @@ class Artg4tk(CMakePackage,FnalGithubPackage):
     version("13.00.02", sha256="0bdba091c1b17326fc8185495572494e285a0e40bf93e3244b257d670890517a")
     version("13.00.01", sha256="0b3a14ff0696ffec7b7f6dd7463a62f76a4876aa69f676c753500098daf59d56")
     version("13.00.00", sha256="c52d6f8d23ab8afba8ae28f89147199a0166f3661fe6a9a2a98e5b62ff3f2036")
+    version("12.00.03", sha256="54f134b212fe98ac714e6ecabc3f1b0e41ec7addfa873a9f14b27bc66fc6684d")
     version("develop", branch="develop", get_full_repo=True)
 
     variant(
