@@ -106,6 +106,7 @@ class Genie(AutotoolsPackage):
     depends_on("root-egpythia6", when="@:3.06^root@6.32:")
     depends_on("pythia6+root", when="@:3.06^root@:6.30")
     depends_on("pythia8+root", when="@3.08:")
+    depends_on("pythia8", when="@3.06.02.sbn4")
     depends_on("libxml2")
     depends_on("log4cpp")
     depends_on("gsl")
@@ -138,6 +139,13 @@ class Genie(AutotoolsPackage):
             "--with-log4cpp-lib={0}".format(self.spec["log4cpp"].prefix.lib),
             "--with-optimiz-level=O3",
         ]
+        if self.spec.satisfies("^pythia8"):
+            args.extend(
+                [
+                    "--with-pythia8-lib={0}".format(self.spec["pythia8"].prefix.lib),
+                    "--with-pythia8-inc={0}".format(self.spec["pythia8"].prefix.include),
+                ]
+            )
         if self.spec.satisfies("^lhapdf@6:"):
             args.extend(
                 [
@@ -220,6 +228,7 @@ class Genie(AutotoolsPackage):
         install_tree(os.path.join(self.stage.source_path, "data"), data_dir)
 
     def setup_build_environment(self, spack_env):
+        spack_env.set("GENIE", self.stage.source_path)
         spack_env.set("ROOT_INCLUDE_PATH", os.path.join(self.stage.source_path, "src"))
         spack_env.set("GENIE_VERSION", "v{0}".format(self.version.underscored))
         # Ensure Root can find headers for autoparsing.
