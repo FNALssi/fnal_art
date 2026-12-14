@@ -74,7 +74,7 @@ class Genie(AutotoolsPackage):
     resource(
         name="reweight",
         url="https://github.com/SBNSoftware/Reweight/archive/refs/tags/v3_06_02_sbn4.tar.gz",
-        sha256="76a8a59f32628d61085142a960d473717ecc70a545d296f8a8d71a0a12c9248c5",
+        sha256="76a8a59f32628d61085142a960d473717ecc70a545d296f8a8d71a0a12c9248c",
         placement="Reweight",
         when="@3.06.02.sbn4",
     )
